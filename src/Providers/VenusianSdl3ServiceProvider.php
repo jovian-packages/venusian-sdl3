@@ -1,44 +1,30 @@
 <?php
 
-namespace Jovian\Engines\Sdl3\Providers;
+namespace Jovian\Rendering\SDL3\Providers;
 
-use Jovian\Engines\Sdl3\Framebuffers\SDL3FramebufferDriver;
-use Jovian\Engines\Sdl3\SDLGPUDevice;
-use ReflectionException;
-use Surface\Contracts\Graphics\Backend;
-use Surface\Graphics\Gfx;
-use Surface\Rendering\Recorders;
+use Jovian\Rendering\SDL3\Drawers\SDL3CPUDrawer;
+use Jovian\Rendering\SDL3\Frames\SDL3CPUFrameProvider;
+use Surface\Rendering\Managers\DrawerManager;
+use Surface\Rendering\Managers\FrameManager;
 use Voyager\NutsAndBolts\ServiceProvider;
 
 class VenusianSdl3ServiceProvider extends ServiceProvider
 {
-    /**
-     * Registers 'sdl3' on Velvet's framebuffers (the SDL3Surface module): pixels in SDL surfaces, CPU only. And 'sdl3'
-     * as a graphics engine on the GPU: SDL_GPU.
-     *
-     * @throws ReflectionException
-     */
+    public function register(): void
+    {
+        $this->callAfterResolving('rendering.frames', function (FrameManager $frames): void {
+            $frames->extend('sdl3', fn () => new SDL3CPUFrameProvider());
+        });
+
+        $this->callAfterResolving('rendering.drawers', function (DrawerManager $drawers): void {
+            $drawers->extend('sdl3', fn () => new SDL3CPUDrawer());
+        });
+    }
+
     public function boot(): void
     {
-        $this->registerVelvetFramebufferDriver();
-        $this->registerGraphicsEngine();
-    }
-
-    /** 'sdl3' on Velvet's framebuffers. */
-    protected function registerVelvetFramebufferDriver(): void
-    {
-        app('velvet.framebuffers')->extend('sdl3', fn () => new SDL3FramebufferDriver());
-    }
-
-    /**
-     * 'sdl3' on Graphics: SDL_GPU, on the GPU backend.
-     *
-     * @throws ReflectionException
-     */
-    protected function registerGraphicsEngine(): void
-    {
-        if (extension_loaded('sdl3')) {
-            Gfx::extend('sdl3', fn (Backend $backend) => new SDLGPUDevice($backend, recorder: fn () => Recorders::driver()->recorder()), Backend::GPU);
-        }
+        $source = realpath($raw = __DIR__.'/../../config/sdl3.php') ?: $raw;
+        $this->publishes([$source => $this->app->configPath('sdl3.php')], 'sdl3-config');
+        $this->mergeConfigFrom($source, 'sdl3');
     }
 }

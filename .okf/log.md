@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-19
+
+* Logged two workarounds in `SDL3CPUDrawer`, not scheduled: the 1x1 white texture (ext-sdl3 does not bind `SDL_SetRenderDrawBlendMode`) and one PHP object per vertex (the packed route and `SDL_RenderGeometryRaw` are unused). [drawer-workarounds](architecture/drawer-workarounds.md)
+
 ## 2026-11-08
 
 * G3 reuse (Surface drawing-path spec): the vertex buffer and its transfer buffer are kept across frames and written with cycle on (SDL keeps what a frame in flight reads), staging buffers are kept by size class, and source textures are pooled by format and size (8 a size, 24 sizes). Parity: all 63 Surface scenes pass on SDL_GPU's Metal backend and with `SDL_GPU_DRIVER=vulkan`; `Sdl3DeviceTest` draws six frames through the buffers and pool with a growth between. Data and Lists tabs at scale 2 (Metal backend): 41 and 19 ms CPU a frame, 42 and 23 before.

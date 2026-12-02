@@ -1,17 +1,13 @@
 {
     "name": "jovian/venusian-sdl3",
-    "description": "The 'sdl3' rendering engine for Venusian Surface: a GpuDevice over ext-sdl3's SDL_GPU that draws Surface's draw lists on the GPU, on macOS and Linux, and presents into an SDL window.",
+    "description": "SDL3 for Venusian Topside: frames in SDL surfaces' own CPU memory, through ext-sdl3.",
     "type": "library",
     "keywords": [
         "framework",
         "venusian",
-        "surface",
-        "drawing",
-        "gpu",
-        "sdl3",
-        "sdl-gpu",
-        "vulkan",
-        "metal"
+        "topside",
+        "rendering",
+        "sdl3"
     ],
     "license": "MIT",
     "homepage": "https://venusian.projectsaturnstudios.com/ecosystem/jovian/venusian-sdl3/0.11.x",
@@ -28,27 +24,19 @@
     "require": {
         "php": "~8.4.27||^8.5.12",
         "ext-sdl3": "^0.11.0",
-        "ext-fb": "^0.11.1",
-        "venusian-surface/toolkits": "^0.11.0",
-        "venusian-surface/contracts": "^0.11.0",
-        "venusian-surface/graphics": "^0.11.0",
-        "venusian-surface/rendering": "^0.11.0",
-        "venusian-voyager/nuts-and-bolts": "^0.11.0"
+        "venusian/topside": "^0.11.5"
     },
     "require-dev": {
-        "jovian/venusian-vulkan": "^0.11.0",
-        "pestphp/pest": "^4",
-        "venusian-surface/typography": "^0.11.0",
-        "venusian-voyager/vessel": "^0.11.0"
+        "pestphp/pest": "^4"
     },
     "autoload": {
         "psr-4": {
-            "Jovian\\Engines\\Sdl3\\": "src/"
+            "Jovian\\Rendering\\SDL3\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Jovian\\Engines\\Sdl3\\Tests\\": "tests/"
+            "Jovian\\Rendering\\SDL3\\Tests\\": "tests/"
         }
     },
     "config": {
@@ -63,7 +51,7 @@
         },
         "venusian": {
             "providers": [
-                "Jovian\\Engines\\Sdl3\\Providers\\VenusianSdl3ServiceProvider"
+                "Jovian\\Rendering\\SDL3\\Providers\\VenusianSdl3ServiceProvider"
             ]
         }
     },
