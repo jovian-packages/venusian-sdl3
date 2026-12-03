@@ -4,12 +4,14 @@ namespace Jovian\Rendering\SDL3;
 
 use SDL_Event;
 use Surface\Contracts\Windows\Stager;
+use Jovian\Rendering\SDL3\Contracts\HintsSDL3Window;
 use Jovian\Rendering\SDL3\Surfaces\SDL3SurfaceManager;
 
 /**
- * The 'sdl3' stager. SDL's video is started once, at the first window, on the thread that opens it, and stays there. A
- * window is opened hidden, resizable and at the display's pixel density, with the kind of surface sdl3.surface names,
- * and handed to the kind. pump() drains SDL's event queue and hands each window its own events: a close request closes
+ * The 'sdl3' stager. SDL's video is started once, at the first window, after the kinds that need something of SDL before
+ * it set it, on the thread that opens the window, and stays there. A window is opened hidden, resizable and at the
+ * display's pixel density, with the kind of surface sdl3.surface names: a kind that hints sets what SDL reads as it makes
+ * the window, SDL makes it with the kind's flags, and the kind is handed it. pump() drains SDL's event queue and hands each window its own events: a close request closes
  * it where the event is read; a change of size, pixel size or display scale tells it. SDL_EVENT_QUIT, which SDL sends
  * when the last window asks to close, from the macOS Quit item or on SIGINT, closes every open window. Events of other
  * subsystems are left alone.
@@ -33,6 +35,9 @@ class SDL3Stager implements Stager
         $surface = $this->surfaces->surface();
         $this->start();
 
+        if ($surface instanceof HintsSDL3Window) {
+            $surface->hint();
+        }
         $flags = SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | $surface->flags();
         $native = SDL_CreateWindow($title, $width, $height, $flags) ?? throw SDL3Exception::failed('SDL_CreateWindow');
         $surface->attach($native);
@@ -85,6 +90,7 @@ class SDL3Stager implements Stager
             return;
         }
 
+        $this->surfaces->prepare();
         if ((SDL_WasInit(SDL_INIT_VIDEO) & SDL_INIT_VIDEO) === 0) {
             SDL_Init(SDL_INIT_VIDEO) || throw SDL3Exception::failed('SDL_Init');
         }

@@ -39,7 +39,10 @@
         "venusian/topside": "^0.11.0"
     },
     "suggest": {
-        "ext-posi": "Only for the test suite: it allocates and writes the memory the GPU tests hand over as an address, and reads the pixels read() answers. The package itself does not use it."
+        "ext-metal": "The 'metal' kind of surface: a CAMetalLayer lent to the metal GPU driver.",
+        "ext-opengl": "The 'opengl' kind of surface: SDL's OpenGL context lent to the opengl GPU driver.",
+        "ext-posi": "Only for the test suite: it allocates and writes the memory the GPU tests hand over as an address, and reads the pixels read() answers. The package itself does not use it.",
+        "ext-vulkan": "The 'vulkan' kind of surface: the window's surface create-info lent to the vulkan GPU driver."
     },
     "autoload": {
         "psr-4": {

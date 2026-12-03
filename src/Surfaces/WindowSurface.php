@@ -7,6 +7,7 @@ use SDL_Window;
 use SDL_Surface;
 use Surface\Engines\PixelMemory;
 use Surface\NutsAndBolts\FormatSpec;
+use Surface\Contracts\Engines\EngineException;
 use Jovian\Rendering\SDL3\SDL3Exception;
 use Jovian\Rendering\SDL3\Contracts\SDL3Surface;
 
@@ -62,6 +63,16 @@ class WindowSurface implements SDL3Surface
         } finally {
             SDL_DestroySurface($frame);
         }
+    }
+
+    public function lends(): array
+    {
+        return [];
+    }
+
+    public function lend(string $form): object
+    {
+        throw EngineException::notLent($form, []);
     }
 
     public function resized(): void

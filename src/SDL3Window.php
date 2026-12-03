@@ -9,7 +9,7 @@ use Jovian\Rendering\SDL3\Contracts\SDL3Surface;
 
 /**
  * An SDL3 window: its size is SDL's window size, its pixel size SDL's size in pixels, and its scale SDL's pixel
- * density, the ratio of the two; its formats and the showing of a frame are its kind of surface's. The stager hands it
+ * density, the ratio of the two; its formats, the showing of a frame and the place it lends are its kind of surface's. The stager hands it
  * its own events: a close request closes it, and a change of size, pixel size or display scale calls sizeChanged().
  */
 class SDL3Window extends StagedWindow
@@ -141,6 +141,16 @@ class SDL3Window extends StagedWindow
     protected function readFormats(): array
     {
         return $this->surface->formats();
+    }
+
+    protected function readLends(): array
+    {
+        return $this->surface->lends();
+    }
+
+    protected function lendPlace(string $form): object
+    {
+        return $this->surface->lend($form);
     }
 
     protected function applyMemory(PixelMemory $memory, array $rects): void

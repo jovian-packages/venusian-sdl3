@@ -21,7 +21,7 @@ The provider is discovered through `extra.venusian.providers` and merges `config
 'surface' => env('SDL3_SURFACE', 'surface'),
 ```
 
-The kind of surface a window is made with, fixed when the window is created: `surface`, SDL's window surface. Publish the file with the `sdl3-config` tag.
+The kind of surface a window is made with, fixed when the window is created: `surface`, SDL's window surface, shows frames from memory; `metal` lends the window's `CAMetalLayer` to the metal GPU driver and needs ext-metal; `sdl3` lends the `SDL_Window` to the sdl3 GPU driver, or shows frames from memory as `surface` does, one or the other for a window; `opengl` lends SDL's OpenGL context (`CGLContextObj` on macOS, `EGLContext` on Linux) to the opengl GPU driver, shows no memory and needs ext-opengl; `vulkan` lends the window's surface create-info (`VkMetalSurfaceCreateInfoEXT` on macOS, X11 or Wayland on Linux) to the vulkan GPU driver, shows no memory and needs ext-vulkan. Publish the file with the `sdl3-config` tag.
 
 ## Usage
 
