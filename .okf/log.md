@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-03
+
+* **Copy pass**: `SDL3CopyPass::pixels()` packs the memory's rows into its transfer buffer with one `SDL_ConvertPixels`, the texture's own format on both sides (`SDL3Formats::pixels()`: `SDL_PIXELFORMAT_RGBA32` or `BGRA32`), the memory's stride as the source pitch and width × 4 as the destination's; no copy for each row. `upload()` keeps its one `SDL_memcpy`. `SDL3GpuDriver` also checks for `SDL_ConvertPixels`. `tests/Gpu/CopyTest.php` 5 passed on zhp with topside c436b06; with the memory copied as one block, the stride test fails. [GPU driver](architecture/gpu-driver.md)
+
+* **Build**: the `sdl3` GPU driver on topside's GPU contracts, beside the stager: `SDL3GpuDriver`, registered by the existing provider with `Gpu::extend()`, `SDL3Device` and what it makes, the passes and `SDL3SwapTarget`. `composer.json` requires `venusian-surface/gpu`; ext-posi and `venusian/framework` are in `require-dev`, ext-posi in `suggest`. The suite draws on the card with `tests/Shaders/suite.metal` and reads pixels through ext-posi: `tests/Gpu/DeviceTest.php` 11, `CopyTest.php` 5, `DrawTest.php` 10 passed on zhp with topside c436b06; the stencil-by-face test fails with the front face clockwise. `read()` of a whole 1024 × 768 texture: 0.327 ms best, 0.357 ms median. [GPU driver](architecture/gpu-driver.md)
+
+## 2026-12-02
+
+* **Build**: the `sdl3` stager on topside's staged-window contracts, on Angel's scaffold (the earlier engine, drawer and stager in `deprecated3/`): `SDL3Stager`, `SDL3Window`, `SDL3SurfaceManager`, the `SDL3Surface` contract and the `surface` kind, `WindowSurface`; the provider registers `sdl3` with `Windows::extend()`; `config/sdl3.php` holds `surface`. `composer.json` requires ext-sdl3 and the split components used, `venusian/topside` in `require-dev`. [Stager](architecture/stager.md). Run by the [runbook](runbooks/testing.md): `tests/SDL3StagerTest.php`, 7 passed on Homebrew PHP 8.4 ZTS with ext-sdl3 0.11.2 and SDL 3.4.20; on the gaming PC (PHP 8.4.27 NTS, SDL 3.4.15, X11), 7 passed.
+
 ## 2026-11-19
 
 * Logged two workarounds in `SDL3CPUDrawer`, not scheduled: the 1x1 white texture (ext-sdl3 does not bind `SDL_SetRenderDrawBlendMode`) and one PHP object per vertex (the packed route and `SDL_RenderGeometryRaw` are unused). [drawer-workarounds](architecture/drawer-workarounds.md)

@@ -1,23 +1,22 @@
 ---
 type: Runbook
 title: Testing
-description: Real-GPU Pest suite on the Mac and the Pi with Surface's GpuParity; temporary path repository; php84, zhp, Pi php.
+description: What the suite checks, and how one test file is run.
 resource: tests/
 tags: [sdl3, pest]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-05T12:00:00Z }
+generated: { by: claude-opus/5.5, at: 2026-12-03T04:44:20Z }
 sources:
-  - id: pest
-    resource: tests/Pest.php
-    title: tests/Pest.php
+  - id: tests
+    resource: tests/
+    title: tests/
 ---
 
 # Steps
 
-* The suite runs the real GPU. `tests/Pest.php` fails with a message without ext-sdl3; `video()` brings SDL video up once per process; on the Pi that needs the Wayland session. Nothing skips.
-* `tests/Pest.php` requires Surface's `GpuParity` from the sibling checkout (`dev/venusian/surface/tests`); `SURFACE_TESTS` overrides the directory.
-* Surface's 0.11 splits are not on Packagist: add a path repository to `<surface>/src/Surface/*` for the run (`composer config repositories.surface '{"type":"path","url":"…/src/Surface/*","options":{"symlink":true}}'`), `composer update`.
-* Mac: `php84 -d memory_limit=128M vendor/bin/pest`, then the same on ZTS (`zhp`).
-* Pi: copy this package and the Surface checkout without `vendor/`, `.git` and locks (`tar` piped into `fnk`), path repository `../surface/src/Surface/*`, then `WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000 SURFACE_TESTS=<surface>/tests php -d memory_limit=128M vendor/bin/pest`.
-* Panel: an app requiring this package, `dept-of-scrapyard-robotics/st77xx` and `microscrap/scrapyard-linux`; `config/circuits/st7796.php` as st77xx's quick start; a script that boots the console kernel, brings video up, and for `velvet` then `sdl3` makes `app('displays')->panel('st7796', direct: true)`, `app('drawing')->renderer($name, ['output' => $display])`, draws one whole frame and 60 partial ones with `present()` after each, and prints the times.
-* After: remove `vendor/`, `composer.lock` and the repository entry; `git diff composer.json` is empty at commit time.
+* Tests check what SDL's own calls read back. Nothing depends on the machine's screens, and no window is shown.
+* `tests/Pest.php` gives every test a framework core with topside and this package registered, `sdl3` named in `windows.default` and `gpu.default`.
+* The GPU tests (`tests/Gpu/`) draw on the card, open no window and present nothing. A machine whose SDL makes no GPU device skips them. Pixels are read at chosen points by copying one pixel of `read()`'s memory into memory ext-posi holds and reading it there; what a test hands over is written by ext-posi and freed after the test, and a test that needs it is skipped, naming it, where it is not loaded. Their shaders are `tests/Shaders/suite.metal`.
+* The suite's composer resolves topside and the framework through `venusian/topside` and `venusian/framework` in `require-dev`. In a workbench beside the local trees, `venusian/topside` and `venusian/framework` come in as path repositories.
+* A change is checked by the one test file it touches: `zhp -d pcov.enabled=0 -d memory_limit=128M vendor/bin/pest tests/<File>.php`. On Linux, the display the session runs on is set (`DISPLAY`, or `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR`).
+* `deprecated3-tests/` holds the earlier engine's tests. They are not run.

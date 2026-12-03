@@ -1,12 +1,12 @@
 {
     "name": "jovian/venusian-sdl3",
-    "description": "SDL3 for Venusian Topside: frames in SDL surfaces' own CPU memory, through ext-sdl3.",
+    "description": "The 'sdl3' stager and GPU driver for Venusian topside: staged windows, and SDL's GPU API as a device, on SDL 3 through ext-sdl3, on macOS and Linux.",
     "type": "library",
     "keywords": [
         "framework",
         "venusian",
         "topside",
-        "rendering",
+        "windows",
         "sdl3"
     ],
     "license": "MIT",
@@ -24,10 +24,22 @@
     "require": {
         "php": "~8.4.27||^8.5.12",
         "ext-sdl3": "^0.11.0",
-        "venusian/topside": "^0.11.5"
+        "venusian-surface/contracts": "^0.11.0",
+        "venusian-surface/engines": "^0.11.0",
+        "venusian-surface/gpu": "^0.11.0",
+        "venusian-surface/nuts-and-bolts": "^0.11.0",
+        "venusian-surface/windows": "^0.11.0",
+        "venusian-voyager/nuts-and-bolts": "^0.11.0"
     },
     "require-dev": {
-        "pestphp/pest": "^4"
+        "ext-posi": "*",
+        "pestphp/pest": "^4",
+        "venusian-voyager/vessel": "^0.11.0",
+        "venusian/framework": "^0.11.0",
+        "venusian/topside": "^0.11.0"
+    },
+    "suggest": {
+        "ext-posi": "Only for the test suite: it allocates and writes the memory the GPU tests hand over as an address, and reads the pixels read() answers. The package itself does not use it."
     },
     "autoload": {
         "psr-4": {

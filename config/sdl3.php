@@ -2,37 +2,16 @@
 
 return [
 
-    'backend' => [
+    /*
+    |--------------------------------------------------------------------------
+    | Surface
+    |--------------------------------------------------------------------------
+    |
+    | The kind of surface a window is made with, fixed when the window is
+    | created: 'surface' (SDL's window surface).
+    |
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Frames
-        |--------------------------------------------------------------------------
-        |
-        | The pixel format: "bgra" (SDL_PIXELFORMAT_BGRA32) or "rgba"
-        | (SDL_PIXELFORMAT_RGBA32).
-        |
-        */
-
-        'frames' => [
-            'channel_order' => 'bgra',
-        ],
-
-        /*
-        |--------------------------------------------------------------------------
-        | Drawing
-        |--------------------------------------------------------------------------
-        |
-        | The blend mode of the geometry: "blend", "blend_premultiplied", "add",
-        | "add_premultiplied", "mod", "mul" or "none". "blend" is SDL's own
-        | default.
-        |
-        */
-
-        'drawing' => [
-            'blend_mode' => 'blend',
-        ],
-
-    ],
+    'surface' => env('SDL3_SURFACE', 'surface'),
 
 ];

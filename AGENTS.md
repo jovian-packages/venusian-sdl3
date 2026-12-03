@@ -1,8 +1,8 @@
 # AGENTS.md
 
-1. Bindings are ext-sdl3's, 1:1. This package holds the engine, never SDL calls of its own beyond SDL_GPU through ext-sdl3.
-2. Every shader change keeps Velvet's arithmetic, in both the GLSL and the MSL. A `.vert` / `.frag` change is recompiled with `glslangValidator -V -g` (in `resources/shaders`) and committed with its `.spv`. See [.okf/architecture/engine.md](.okf/architecture/engine.md).
-3. The parity suite is the gate, on the Mac and the Pi: `tests/ParityTest.php` through Surface's `GpuParity`.
-4. No toolkit code here. Window lending lives in the toolkit packages.
-5. Tests run on the GPU, never skipped; on the Pi, inside the Wayland session.
+1. Bindings are ext-sdl3's, 1:1. This package holds the stager and the GPU driver, never native calls of its own.
+2. The kind of surface a window is made with comes from `config/sdl3.php`, and its one default is there.
+3. Tests check what SDL's own calls and the package's read back. Nothing depends on the machine's screens, and no window suite is run.
+4. No engine code here: a window shows a frame an engine made, it never draws one, and the GPU driver answers topside's GPU contracts with no shader or draw list of its own.
+5. The GPU suite runs on the card and reads chosen pixels through ext-posi, the suite's alone. It opens no window and presents nothing.
 6. Publish prep is part of done: README examples run, `.okf` validated.
